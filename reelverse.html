@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReelVerse - Premium Short Films</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e50914;
+            --primary-dark: #b20710;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --card-bg: #141414;
+            --text-light: #e5e5e5;
+            --text-muted: #a3a3a3;
+            --gold: #d4af37;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--darker);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .brand-text { font-family: 'Playfair Display', serif; }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+        .navbar.scrolled {
+            padding: 8px 0;
+            background: rgba(10, 10, 10, 0.98);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary) !important;
+            letter-spacing: 1px;
+        }
+        .navbar-brand span { color: #fff; }
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 15px;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--primary) !important; }
+        .btn-premium {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+        }
+        .btn-premium:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.5);
+            color: #fff;
+        }
+
+        /* HERO */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920&q=80') center/cover no-repeat;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: -1;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(229, 9, 20, 0.2);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: fadeInDown 1s ease;
+        }
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero-title .highlight { color: var(--primary); }
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin-bottom: 35px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .hero-buttons { animation: fadeInUp 1s ease 0.6s both; }
+        .btn-hero-play {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+        .btn-hero-play:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        .btn-hero-info {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        .btn-hero-info:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.05);
+        }
+        .hero-stats { margin-top: 50px; animation: fadeInUp 1s ease 0.8s both; }
+        .stat-item { text-align: center; padding: 20px; }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Particles */
+        .particles {
+            position: absolute;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: rgba(229, 9, 20, 0.4);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* SECTIONS */
+        .featured-section, .movies-section, .how-it-works, .testimonials-section, .subscription-section {
+            padding: 100px 0;
+        }
+        .featured-section, .testimonials-section { background: var(--dark); }
+        .movies-section, .how-it-works { background: var(--darker); }
+        .subscription-section { background: var(--dark); position: relative; overflow: hidden; }
+        .subscription-section::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.05) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .section-title { font-size: 2.8rem; font-weight: 700; margin-bottom: 15px; }
+        .section-desc { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+        /* TRAILER CARDS */
+        .trailer-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .trailer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            border-color: rgba(229, 9, 20, 0.3);
+        }
+        .trailer-video-wrapper {
+            position: relative;
+            padding-top: 56.25%;
+            background: #000;
+            overflow: hidden;
+        }
+        .trailer-video-wrapper video {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .trailer-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .trailer-card:hover .trailer-overlay { background: rgba(0,0,0,0.2); }
+        .play-btn {
+            width: 80px; height: 80px;
+            background: rgba(229, 9, 20, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        .play-btn:hover {
+            transform: scale(1.15);
+            background: var(--primary);
+            box-shadow: 0 0 40px rgba(229, 9, 20, 0.6);
+        }
+        .play-btn i { color: #fff; font-size: 1.8rem; margin-left: 5px; }
+        .trailer-badge {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        .trailer-duration {
+            position: absolute;
+            bottom: 20px; right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .trailer-info { padding: 25px; }
+        .trailer-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+        .trailer-meta { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .trailer-meta span { color: var(--text-muted); font-size: 0.9rem; }
+        .trailer-meta .rating { color: var(--gold); }
+        .trailer-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
+        .trailer-cta { display: flex; gap: 10px; align-items: center; }
+        .btn-watch-full {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-watch-full:hover { background: var(--primary-dark); transform: translateY(-2px); color: #fff; }
+        .btn-add-list {
+            width: 45px; height: 45px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-add-list:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); }
+        .btn-add-list.active { background: var(--primary); border-color: var(--primary); }
+
+        /* MOVIE CARDS */
+        .movie-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+        }
+        .movie-card:hover { transform: scale(1.05); z-index: 10; }
+        .movie-card img {
+            width: 100%; height: 350px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        .movie-card:hover img { transform: scale(1.1); }
+        .movie-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 30px 20px 20px;
+            background: rgba(0,0,0,0);
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 100%);
+            transition: all 0.3s ease;
+        }
+        .movie-card:hover .movie-card-overlay { padding-bottom: 30px; }
+        .movie-card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; }
+        .movie-card-meta { display: flex; justify-content: space-between; align-items: center; }
+        .movie-card-meta span { font-size: 0.85rem; color: var(--text-muted); }
+        .movie-card-play {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 60px; height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        .movie-card:hover .movie-card-play { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        .movie-card-play i { color: #fff; font-size: 1.3rem; margin-left: 3px; }
+        .movie-premium-badge {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: var(--gold);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        /* PRICING */
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(229, 9, 20, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .pricing-card.popular { border: 2px solid var(--primary); transform: scale(1.05); }
+        .pricing-card.popular:hover { transform: scale(1.08) translateY(-10px); }
+        .popular-badge {
+            position: absolute;
+            top: 0; right: 0;
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-bottom-left-radius: 20px;
+        }
+        .pricing-icon {
+            width: 70px; height: 70px;
+            background: rgba(229, 9, 20, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        .pricing-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
+        .pricing-price { font-size: 3rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+        .pricing-price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .pricing-features { list-style: none; padding: 0; margin: 30px 0; text-align: left; }
+        .pricing-features li {
+            padding: 10px 0;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+        }
+        .pricing-features li i { color: var(--primary); margin-right: 12px; font-size: 0.9rem; }
+        .pricing-features li.included { color: var(--text-light); }
+        .pricing-features li.not-included { color: rgba(255,255,255,0.3); text-decoration: line-through; }
+        .pricing-features li.not-included i { color: rgba(255,255,255,0.2); }
+        .btn-subscribe {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-subscribe-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            color: #fff;
+        }
+        .btn-subscribe-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+        .btn-subscribe-solid {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-subscribe-solid:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.4);
+        }
+
+        /* HOW IT WORKS */
+        .step-card { text-align: center; padding: 40px 20px; position: relative; }
+        .step-number {
+            width: 60px; height: 60px;
+            background: rgba(229, 9, 20, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+            z-index: 2;
+        }
+        .step-card::after {
+            content: '';
+            position: absolute;
+            top: 70px; right: -50%;
+            width: 100%; height: 2px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+        .col-lg-4:last-child .step-card::after { display: none; }
+        .step-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .step-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; }
+        .step-desc { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* TESTIMONIALS */
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(229, 9, 20, 0.2);
+        }
+        .testimonial-stars { color: var(--gold); margin-bottom: 15px; font-size: 0.9rem; }
+        .testimonial-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; }
+        .testimonial-author img {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+        .testimonial-author-info h5 { font-size: 1rem; margin-bottom: 2px; }
+        .testimonial-author-info span { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* FOOTER */
+        .footer {
+            background: #000;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .footer-brand span { color: #fff; }
+        .footer-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px; }
+        .footer-social { display: flex; gap: 15px; }
+        .footer-social a {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .footer-social a:hover { background: var(--primary); transform: translateY(-3px); }
+        .footer-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 25px; color: #fff; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* MODAL */
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: #fff;
+        }
+        .modal-header { border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .modal-footer { border-top: 1px solid rgba(255,255,255,0.1); }
+        .btn-close { filter: invert(1); }
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 10px;
+        }
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25);
+        }
+        .form-control::placeholder { color: rgba(255,255,255,0.4); }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            z-index: 9999;
+        }
+        .custom-toast {
+            background: var(--card-bg);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            border-radius: 12px;
+            padding: 15px 25px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            animation: slideInRight 0.4s ease;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .custom-toast i { color: var(--primary); font-size: 1.2rem; }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .hero-title { font-size: 2.8rem; }
+            .pricing-card.popular { transform: scale(1); }
+            .pricing-card.popular:hover { transform: scale(1.03) translateY(-10px); }
+            .step-card::after { display: none; }
+        }
+        @media (max-width: 767px) {
+            .hero-title { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .hero-section { min-height: 600px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-film me-2"></i>Reel<span>Verse</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#trailers">Trailers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#movies">Movies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="nav-link d-none d-lg-block" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fas fa-user me-1"></i> Sign In</a>
+                    <a href="#pricing" class="btn btn-premium">Subscribe</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="particles" id="particles"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <div class="hero-badge"><i class="fas fa-fire me-2"></i>Now Streaming</div>
+                        <h1 class="hero-title">Experience Cinema<br>Like Never <span class="highlight">Before</span></h1>
+                        <p class="hero-desc">Watch exclusive 30-second trailers of award-winning short films. Unlock the full cinematic experience with our premium subscription.</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-hero-play" onclick="scrollToSection('trailers')"><i class="fas fa-play me-2"></i>Watch Trailers</button>
+                            <button class="btn btn-hero-info" data-bs-toggle="modal" data-bs-target="#learnMoreModal"><i class="fas fa-info-circle me-2"></i>Learn More</button>
+                        </div>
+                        <div class="hero-stats row">
+                            <div class="col-4 stat-item">
+                                <div class="stat-number" data-count="500">0</div>
+                                <div class="stat-label">Short Films</div>
+                            </div>
+                            <div class="col-4 stat-item">
+                                <div class="stat-number" data-count="50">0</div>
+                                <div class="stat-label">Awards Won</div>
+                            </div>
+                            <div class="col-4 stat-item">
+                                <div class="stat-number" data-count="100">0</div>
+                                <div class="stat-label">K+ Subscribers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Trailers -->
+    <section class="featured-section" id="trailers">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-subtitle">Featured Trailers</div>
+                <h2 class="section-title">Watch 30-Second Previews</h2>
+                <p class="section-desc">Get a taste of our exclusive short films. Subscribe to unlock the full experience.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="trailer-card">
+                        <div class="trailer-video-wrapper">
+                            <video muted loop poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&q=80">
+                                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" type="video/mp4">
+                            </video>
+                            <div class="trailer-overlay">
+                                <div class="play-btn" onclick="playTrailer(this)"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="trailer-badge">NEW</div>
+                            <div class="trailer-duration">0:30</div>
+                        </div>
+                        <div class="trailer-info">
+                            <h3 class="trailer-title">Echoes of Silence</h3>
+                            <div class="trailer-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                <span>2024</span><span>Drama</span><span>15 min</span>
+                            </div>
+                            <p class="trailer-desc">A haunting tale of love and loss set against the backdrop of a forgotten coastal town.</p>
+                            <div class="trailer-cta">
+                                <a href="#pricing" class="btn-watch-full"><i class="fas fa-crown me-2"></i>Watch Full</a>
+                                <button class="btn-add-list" onclick="toggleWatchlist(this)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="trailer-card">
+                        <div class="trailer-video-wrapper">
+                            <video muted loop poster="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=800&q=80">
+                                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                            </video>
+                            <div class="trailer-overlay">
+                                <div class="play-btn" onclick="playTrailer(this)"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="trailer-badge">TRENDING</div>
+                            <div class="trailer-duration">0:30</div>
+                        </div>
+                        <div class="trailer-info">
+                            <h3 class="trailer-title">The Last Frame</h3>
+                            <div class="trailer-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                <span>2024</span><span>Thriller</span><span>12 min</span>
+                            </div>
+                            <p class="trailer-desc">A photographer discovers a dark secret hidden within his vintage camera collection.</p>
+                            <div class="trailer-cta">
+                                <a href="#pricing" class="btn-watch-full"><i class="fas fa-crown me-2"></i>Watch Full</a>
+                                <button class="btn-add-list" onclick="toggleWatchlist(this)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="trailer-card">
+                        <div class="trailer-video-wrapper">
+                            <video muted loop poster="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&q=80">
+                                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+                            </video>
+                            <div class="trailer-overlay">
+                                <div class="play-btn" onclick="playTrailer(this)"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="trailer-badge">AWARD WINNER</div>
+                            <div class="trailer-duration">0:30</div>
+                        </div>
+                        <div class="trailer-info">
+                            <h3 class="trailer-title">Midnight Canvas</h3>
+                            <div class="trailer-meta">
+                                <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                <span>2023</span><span>Art</span><span>18 min</span>
+                            </div>
+                            <p class="trailer-desc">An artist's journey through the streets of Paris transforms into a surreal masterpiece.</p>
+                            <div class="trailer-cta">
+                                <a href="#pricing" class="btn-watch-full"><i class="fas fa-crown me-2"></i>Watch Full</a>
+                                <button class="btn-add-list" onclick="toggleWatchlist(this)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movies Grid -->
+    <section class="movies-section" id="movies">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-subtitle">Our Collection</div>
+                <h2 class="section-title">Trending Short Films</h2>
+                <p class="section-desc">Explore our curated selection of critically acclaimed short films from around the world.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">Shadows & Light</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.7</span>
+                                <span>14 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">Urban Tales</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.5</span>
+                                <span>10 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">The Red Door</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.8</span>
+                                <span>16 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">Silent Whispers</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.6</span>
+                                <span>11 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">Neon Dreams</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.9</span>
+                                <span>20 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">Cinema Paradiso</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.7</span>
+                                <span>13 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">The Wanderer</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.4</span>
+                                <span>9 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 reveal">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=500&q=80" alt="Movie">
+                        <div class="movie-premium-badge"><i class="fas fa-crown"></i> PREMIUM</div>
+                        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+                        <div class="movie-card-overlay">
+                            <h4 class="movie-card-title">Final Cut</h4>
+                            <div class="movie-card-meta">
+                                <span><i class="fas fa-star text-warning"></i> 4.8</span>
+                                <span>17 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 reveal">
+                <a href="#pricing" class="btn btn-premium px-5 py-3"><i class="fas fa-crown me-2"></i>Unlock All Films</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-subtitle">Simple Process</div>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-desc">Get started in three easy steps and dive into the world of premium short films.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+                        <h3 class="step-title">Create Account</h3>
+                        <p class="step-desc">Sign up for free and browse our collection of 30-second trailers instantly.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-icon"><i class="fas fa-crown"></i></div>
+                        <h3 class="step-title">Choose Plan</h3>
+                        <p class="step-desc">Pick a subscription plan that fits your needs and unlock full-length films.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-icon"><i class="fas fa-play-circle"></i></div>
+                        <h3 class="step-title">Start Watching</h3>
+                        <p class="step-desc">Enjoy unlimited access to our entire library of award-winning short films.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription -->
+    <section class="subscription-section" id="pricing">
+        <div class="container position-relative">
+            <div class="section-header reveal">
+                <div class="section-subtitle">Pricing Plans</div>
+                <h2 class="section-title">Choose Your Plan</h2>
+                <p class="section-desc">Unlock the full cinematic experience with our flexible subscription plans.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="pricing-card">
+                        <div class="pricing-icon"><i class="fas fa-seedling"></i></div>
+                        <h3 class="pricing-name">Basic</h3>
+                        <div class="pricing-price">$4.99<span>/month</span></div>
+                        <ul class="pricing-features">
+                            <li class="included"><i class="fas fa-check"></i> 30-sec trailers (all)</li>
+                            <li class="included"><i class="fas fa-check"></i> 5 full films/month</li>
+                            <li class="included"><i class="fas fa-check"></i> HD quality</li>
+                            <li class="included"><i class="fas fa-check"></i> Mobile access</li>
+                            <li class="not-included"><i class="fas fa-times"></i> 4K Ultra HD</li>
+                            <li class="not-included"><i class="fas fa-times"></i> Offline download</li>
+                            <li class="not-included"><i class="fas fa-times"></i> Multiple screens</li>
+                        </ul>
+                        <button class="btn btn-subscribe btn-subscribe-outline" onclick="showToast('Basic plan selected!')">Get Started</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">MOST POPULAR</div>
+                        <div class="pricing-icon"><i class="fas fa-fire"></i></div>
+                        <h3 class="pricing-name">Standard</h3>
+                        <div class="pricing-price">$9.99<span>/month</span></div>
+                        <ul class="pricing-features">
+                            <li class="included"><i class="fas fa-check"></i> 30-sec trailers (all)</li>
+                            <li class="included"><i class="fas fa-check"></i> Unlimited full films</li>
+                            <li class="included"><i class="fas fa-check"></i> Full HD quality</li>
+                            <li class="included"><i class="fas fa-check"></i> Mobile & Desktop</li>
+                            <li class="included"><i class="fas fa-check"></i> 2 screens at once</li>
+                            <li class="not-included"><i class="fas fa-times"></i> 4K Ultra HD</li>
+                            <li class="not-included"><i class="fas fa-times"></i> Offline download</li>
+                        </ul>
+                        <button class="btn btn-subscribe btn-subscribe-solid" onclick="showToast('Standard plan selected!')">Subscribe Now</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="pricing-card">
+                        <div class="pricing-icon"><i class="fas fa-gem"></i></div>
+                        <h3 class="pricing-name">Premium</h3>
+                        <div class="pricing-price">$14.99<span>/month</span></div>
+                        <ul class="pricing-features">
+                            <li class="included"><i class="fas fa-check"></i> 30-sec trailers (all)</li>
+                            <li class="included"><i class="fas fa-check"></i> Unlimited full films</li>
+                            <li class="included"><i class="fas fa-check"></i> 4K Ultra HD</li>
+                            <li class="included"><i class="fas fa-check"></i> All devices</li>
+                            <li class="included"><i class="fas fa-check"></i> 4 screens at once</li>
+                            <li class="included"><i class="fas fa-check"></i> Offline download</li>
+                            <li class="included"><i class="fas fa-check"></i> Early access to new films</li>
+                        </ul>
+                        <button class="btn btn-subscribe btn-subscribe-outline" onclick="showToast('Premium plan selected!')">Go Premium</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-subtitle">Testimonials</div>
+                <h2 class="section-title">What Our Viewers Say</h2>
+                <p class="section-desc">Join thousands of satisfied film enthusiasts who love ReelVerse.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The 30-second trailers are perfectly crafted to hook you in. I have discovered so many amazing short films I never would have found otherwise."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="User">
+                            <div class="testimonial-author-info">
+                                <h5>Sarah Mitchell</h5>
+                                <span>Film Critic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"As a filmmaker, I appreciate the platform's dedication to short films. The subscription is worth every penny for the quality content available."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="User">
+                            <div class="testimonial-author-info">
+                                <h5>James Rodriguez</h5>
+                                <span>Independent Director</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">"The interface is beautiful and the trailers give just enough to make you want more. The subscription unlocks incredible full-length stories."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="User">
+                            <div class="testimonial-author-info">
+                                <h5>Emily Chen</h5>
+                                <span>Film Student</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand"><i class="fas fa-film me-2"></i>Reel<span>Verse</span></div>
+                    <p class="footer-desc">Your premier destination for award-winning short films. Experience cinema in its most powerful, condensed form.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">New Releases</a></li>
+                        <li><a href="#">Trending</a></li>
+                        <li><a href="#">Award Winners</a></li>
+                        <li><a href="#">Genres</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h4 class="footer-title">Get App</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-apple me-2"></i>iOS App</a></li>
+                        <li><a href="#"><i class="fab fa-android me-2"></i>Android App</a></li>
+                        <li><a href="#"><i class="fas fa-tv me-2"></i>Smart TV</a></li>
+                        <li><a href="#"><i class="fas fa-desktop me-2"></i>Web Player</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> 2024 ReelVerse. All rights reserved. Made with <i class="fas fa-heart text-danger"></i> for film lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title"><i class="fas fa-film me-2 text-danger"></i>Welcome Back</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="you@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Enter your password">
+                        </div>
+                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember">
+                                <label class="form-check-label" for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="text-danger text-decoration-none" style="font-size: 0.9rem;">Forgot password?</a>
+                        </div>
+                        <button type="button" class="btn btn-premium w-100 py-3" onclick="showToast('Login successful! Welcome back.')" data-bs-dismiss="modal">Sign In</button>
+                    </form>
+                    <div class="text-center mt-4">
+                        <p class="text-muted mb-0">Don't have an account? <a href="#" class="text-danger text-decoration-none">Sign Up</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learn More Modal -->
+    <div class="modal fade" id="learnMoreModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title"><i class="fas fa-info-circle me-2 text-danger"></i>About ReelVerse</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">ReelVerse is a premium OTT platform dedicated exclusively to short films. We believe that great stories don't need hours to tell.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-danger bg-opacity-10 p-3 rounded-3"><i class="fas fa-film text-danger fs-4"></i></div>
+                                <div><h6 class="mb-1">500+ Short Films</h6><p class="text-muted small mb-0">Curated collection from indie filmmakers worldwide</p></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-danger bg-opacity-10 p-3 rounded-3"><i class="fas fa-award text-danger fs-4"></i></div>
+                                <div><h6 class="mb-1">Award Winners</h6><p class="text-muted small mb-0">Films from Cannes, Sundance, and more</p></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-danger bg-opacity-10 p-3 rounded-3"><i class="fas fa-clock text-danger fs-4"></i></div>
+                                <div><h6 class="mb-1">30-Second Trailers</h6><p class="text-muted small mb-0">Preview before you subscribe</p></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-danger bg-opacity-10 p-3 rounded-3"><i class="fas fa-mobile-alt text-danger fs-4"></i></div>
+                                <div><h6 class="mb-1">Watch Anywhere</h6><p class="text-muted small mb-0">Available on all devices</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 50) {
+                $('.navbar').addClass('scrolled');
+            } else {
+                $('.navbar').removeClass('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        function scrollToSection(id) {
+            $('html, body').animate({
+                scrollTop: $('#' + id).offset().top - 80
+            }, 800);
+        }
+
+        $('a[href^="#"]').on('click', function(e) {
+            e.preventDefault();
+            var target = $(this.getAttribute('href'));
+            if (target.length) {
+                $('html, body').animate({
+                    scrollTop: target.offset().top - 80
+                }, 800);
+            }
+        });
+
+        // Scroll reveal animation
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        // Counter animation
+        function animateCounters() {
+            $('.stat-number').each(function() {
+                var $this = $(this);
+                var countTo = $this.attr('data-count');
+                $({ countNum: $this.text() }).animate({
+                    countNum: countTo
+                }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function() {
+                        $this.text(Math.floor(this.countNum));
+                    },
+                    complete: function() {
+                        $this.text(this.countNum);
+                        if (countTo == 100) $this.text('100K+');
+                    }
+                });
+            });
+        }
+
+        var counterTriggered = false;
+        $(window).scroll(function() {
+            if (!counterTriggered && $('.hero-stats').length) {
+                var top = $('.hero-stats').offset().top - window.innerHeight;
+                if ($(window).scrollTop() > top) {
+                    animateCounters();
+                    counterTriggered = true;
+                }
+            }
+        });
+
+        // Particles
+        function createParticles() {
+            var container = document.getElementById('particles');
+            for (var i = 0; i < 30; i++) {
+                var particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Play trailer
+        function playTrailer(btn) {
+            var wrapper = btn.closest('.trailer-video-wrapper');
+            var video = wrapper.querySelector('video');
+            var overlay = wrapper.querySelector('.trailer-overlay');
+            if (video.paused) {
+                video.play();
+                overlay.style.opacity = '0';
+                overlay.style.pointerEvents = 'none';
+                setTimeout(function() {
+                    video.pause();
+                    overlay.style.opacity = '1';
+                    overlay.style.pointerEvents = 'auto';
+                }, 30000);
+            } else {
+                video.pause();
+                overlay.style.opacity = '1';
+                overlay.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Watchlist toggle
+        function toggleWatchlist(btn) {
+            btn.classList.toggle('active');
+            var icon = btn.querySelector('i');
+            if (btn.classList.contains('active')) {
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-check');
+                showToast('Added to your watchlist!');
+            } else {
+                icon.classList.remove('fa-check');
+                icon.classList.add('fa-plus');
+                showToast('Removed from watchlist');
+            }
+        }
+
+        // Toast notification
+        function showToast(message) {
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            toast.innerHTML = '<i class="fas fa-check-circle"></i><span>' + message + '</span>';
+            container.appendChild(toast);
+            setTimeout(function() {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(function() { toast.remove(); }, 400);
+            }, 3000);
+        }
+
+        // Movie card hover video preview (simulated)
+        $('.movie-card').hover(
+            function() { $(this).find('img').css('filter', 'brightness(0.7)'); },
+            function() { $(this).find('img').css('filter', 'brightness(1)'); }
+        );
+    </script>
+</body>
+</html>
